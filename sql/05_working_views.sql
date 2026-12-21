@@ -17,3 +17,18 @@ SELECT s.*
          SELECT 1 FROM recon_result r
           WHERE r.run_id = current_setting('recon.run_id', true)
             AND r.settlement_id = s.settlement_id);
+
+-- Pairs of open records that share a processor reference (passes 1, 2, 4).
+-- n_for_ledger / n_for_settlement count how many partners each side has; a
+-- reference is only trusted when it pairs exactly one record on each side.
+CREATE OR REPLACE VIEW ref_candidates AS
+SELECT l.ledger_id,
+       s.settlement_id,
+       s.gross_cents - l.amount_cents                        AS amount_diff_cents,
+       business_days_between(l.sale_date, s.settled_date)    AS days_diff,
+       count(*) OVER (PARTITION BY l.ledger_id)              AS n_for_ledger,
+       count(*) OVER (PARTITION BY s.settlement_id)          AS n_for_settlement
+  FROM open_ledger l
+  JOIN open_settlement s
+    ON s.payment_ref = l.payment_ref
+   AND s.line_type = l.txn_type;
