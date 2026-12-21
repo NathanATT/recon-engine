@@ -1,20 +1,20 @@
 {
-  "run_id": "30460222e70e",
+  "run_id": "450ff5b76284",
   "records": 10398,
   "by_tier": {
-    "auto_cleared": 7036,
-    "flagged": 2938,
-    "review": 424
+    "auto_cleared": 7046,
+    "flagged": 2946,
+    "review": 406
   },
-  "paired_records": 9974,
+  "paired_records": 9992,
   "codes": [
     {
       "code": "DUPLICATE_LEDGER",
       "planted": 40,
-      "predicted": 31,
-      "true_positive": 31,
+      "predicted": 40,
+      "true_positive": 40,
       "precision": 1.0,
-      "recall": 0.775
+      "recall": 1.0
     },
     {
       "code": "DUPLICATE_SETTLEMENT",
@@ -75,9 +75,9 @@
     {
       "code": "AMBIGUOUS_CANDIDATES",
       "planted": 60,
-      "predicted": 305,
+      "predicted": 278,
       "true_positive": 60,
-      "precision": 0.19672131147540983,
+      "precision": 0.2158273381294964,
       "recall": 1.0
     },
     {
@@ -93,25 +93,25 @@
   "wrong_pairs_cleared": 0,
   "wrong_pairs_flagged": 0,
   "clean_ref_pairs": 3523,
-  "clean_ref_auto_cleared": 3518,
+  "clean_ref_auto_cleared": 3523,
   "clean_no_ref_pairs": 1537,
-  "clean_no_ref_matched": 1424,
-  "non_cleared": 1893,
-  "non_cleared_explained": 1893,
-  "match_rate": 0.959222927486055,
-  "auto_clear_rate": 0.6766685901134833,
-  "clean_pairs_correct": 0.9766798418972332,
+  "clean_no_ref_matched": 1428,
+  "non_cleared": 1879,
+  "non_cleared_explained": 1879,
+  "match_rate": 0.960954029621081,
+  "auto_clear_rate": 0.6776303135218311,
+  "clean_pairs_correct": 0.9784584980237154,
   "goals": [
     {
       "goal": "G1 clean pairs matched to the right partner",
       "target": "\u2265 99%",
-      "actual": "97.7%",
+      "actual": "97.8%",
       "met": false
     },
     {
       "goal": "G2 planted issues, worst code",
       "target": "recall \u2265 95%, precision \u2265 90%",
-      "actual": "recall 77.5%, precision 19.7%",
+      "actual": "recall 100.0%, precision 21.6%",
       "met": false
     },
     {
