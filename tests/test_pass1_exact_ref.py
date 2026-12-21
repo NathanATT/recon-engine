@@ -51,4 +51,4 @@ def test_reference_on_a_different_line_type_does_not_match(conn, tmp_path):
         [line("S1", "ch_1", "2026-11-04", -1500, line_type="refund")],
     )
     assert res["L1"]["reason_code"] == "MISSING_SETTLEMENT"
-    assert res["S1"]["reason_code"] == "MISSING_LEDGER"
+    assert res["S1"]["reason_code"] == "ORPHAN_REFUND"  # a refund with no original_ref
