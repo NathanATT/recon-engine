@@ -7,6 +7,7 @@ from pathlib import Path
 import typer
 
 from recon import db, pipeline
+from recon import evaluate as ev
 from recon import generate as gen
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help=__doc__)
@@ -49,6 +50,31 @@ def run(
         for step, ms in s.step_ms.items():
             typer.echo(f"  {step:<34} {ms:8.1f} ms")
     typer.echo(f"finished in {s.total_ms / 1000:.2f} s")
+
+
+@app.command("eval")
+def eval_(
+    truth: Path = typer.Option(DATA / "ground_truth.csv", help="Ground truth from the generator."),
+    pairs: Path = typer.Option(DATA / "true_pairs.csv", help="Genuine pairs from the generator."),
+    out: Path = typer.Option(Path("eval/results.md"), help="Markdown report."),
+    readme: Path = typer.Option(Path("README.md"), help="README to update between eval markers."),
+    strict: bool = typer.Option(False, help="Exit 1 if any goal (G1-G4) is missed."),
+) -> None:
+    """Score the latest run against the ground truth."""
+    with db.connect() as conn:
+        r = ev.evaluate(conn, truth, pairs)
+    ev.write_outputs(r, out, out.with_suffix(".json"))
+    if readme.exists() and ev.update_readme(readme, r):
+        typer.echo(f"updated {readme}")
+    typer.echo(ev.summary_table(r))
+    typer.echo("")
+    typer.echo(ev.codes_table(r))
+    typer.echo("")
+    typer.echo(ev.goals_table(r))
+    typer.echo(f"\nwrote {out}")
+    if strict and not r.all_goals_met:
+        typer.echo("one or more goals missed", err=True)
+        raise typer.Exit(1)
 
 
 if __name__ == "__main__":
