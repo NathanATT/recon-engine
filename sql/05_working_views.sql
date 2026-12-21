@@ -32,3 +32,23 @@ SELECT l.ledger_id,
   JOIN open_settlement s
     ON s.payment_ref = l.payment_ref
    AND s.line_type = l.txn_type;
+
+-- Candidate pairs for tolerance matching (passes 3 and 4): the sale captured
+-- no reference, so pair on card last 4 + exact gross + type, settled 0-10
+-- business days after the sale. A settlement line whose reference belongs to
+-- some ledger row is that row's payment and is never offered to anyone else.
+CREATE OR REPLACE VIEW tolerance_candidates AS
+SELECT l.ledger_id,
+       s.settlement_id,
+       business_days_between(l.sale_date, s.settled_date) AS days_diff
+  FROM open_ledger l
+  JOIN open_settlement s
+    ON s.card_last4  = l.card_last4
+   AND s.gross_cents = l.amount_cents
+   AND s.line_type   = l.txn_type
+   -- 10 business days never span more than 14 calendar days; this range lets
+   -- the planner use the date index before the exact business-day check.
+   AND s.settled_date BETWEEN l.sale_date AND l.sale_date + 14
+ WHERE l.payment_ref IS NULL
+   AND NOT EXISTS (SELECT 1 FROM ledger_txn x WHERE x.payment_ref = s.payment_ref)
+   AND business_days_between(l.sale_date, s.settled_date) BETWEEN 0 AND 10;
