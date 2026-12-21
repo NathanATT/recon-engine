@@ -48,3 +48,21 @@ def test_about_thirty_percent_of_ledger_rows_lack_a_reference(tmp_path):
     rows = read(tmp_path / "ledger.csv")
     share = sum(1 for r in rows if not r["payment_ref"]) / len(rows)
     assert 0.25 < share < 0.35
+
+
+def test_stress_profile_keeps_the_ground_truth_shape(tmp_path):
+    generate(tmp_path, profile="stress")
+    issues = {(r["issue_id"], r["issue_type"]) for r in read(tmp_path / "ground_truth.csv")}
+    assert Counter(t for _, t in issues) == PLANTED
+
+
+def test_stress_profile_has_repeat_customers(tmp_path):
+    generate(tmp_path / "std")
+    generate(tmp_path / "stress", profile="stress")
+
+    def repeats(folder):
+        rows = read(folder / "ledger.csv")
+        return Counter((r["card_last4"], r["amount_cents"]) for r in rows).most_common(1)[0][1]
+
+    assert repeats(tmp_path / "std") <= 3
+    assert repeats(tmp_path / "stress") > 10

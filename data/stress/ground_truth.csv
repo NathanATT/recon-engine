@@ -1,0 +1,279 @@
+issue_id,issue_type,side,record_id,expected_reason,note
+I001,amount_mismatch,ledger,L000670,AMOUNT_MISMATCH,settled gross differs by +357 cents
+I001,amount_mismatch,settlement,ST0000673,AMOUNT_MISMATCH,settled gross differs by +357 cents
+I002,amount_mismatch,ledger,L002483,AMOUNT_MISMATCH,settled gross differs by +256 cents
+I002,amount_mismatch,settlement,ST0002272,AMOUNT_MISMATCH,settled gross differs by +256 cents
+I003,amount_mismatch,ledger,L002449,AMOUNT_MISMATCH,settled gross differs by +136 cents
+I003,amount_mismatch,settlement,ST0002397,AMOUNT_MISMATCH,settled gross differs by +136 cents
+I004,amount_mismatch,ledger,L003202,AMOUNT_MISMATCH,settled gross differs by +43 cents
+I004,amount_mismatch,settlement,ST0003213,AMOUNT_MISMATCH,settled gross differs by +43 cents
+I005,amount_mismatch,ledger,L004829,AMOUNT_MISMATCH,settled gross differs by -212 cents
+I005,amount_mismatch,settlement,ST0004694,AMOUNT_MISMATCH,settled gross differs by -212 cents
+I006,amount_mismatch,ledger,L003697,AMOUNT_MISMATCH,settled gross differs by -358 cents
+I006,amount_mismatch,settlement,ST0003590,AMOUNT_MISMATCH,settled gross differs by -358 cents
+I007,amount_mismatch,ledger,L004579,AMOUNT_MISMATCH,settled gross differs by -319 cents
+I007,amount_mismatch,settlement,ST0004851,AMOUNT_MISMATCH,settled gross differs by -319 cents
+I008,amount_mismatch,ledger,L000353,AMOUNT_MISMATCH,settled gross differs by -202 cents
+I008,amount_mismatch,settlement,ST0000234,AMOUNT_MISMATCH,settled gross differs by -202 cents
+I009,amount_mismatch,ledger,L003675,AMOUNT_MISMATCH,settled gross differs by +78 cents
+I009,amount_mismatch,settlement,ST0003414,AMOUNT_MISMATCH,settled gross differs by +78 cents
+I010,amount_mismatch,ledger,L002079,AMOUNT_MISMATCH,settled gross differs by +24 cents
+I010,amount_mismatch,settlement,ST0002486,AMOUNT_MISMATCH,settled gross differs by +24 cents
+I011,amount_mismatch,ledger,L003613,AMOUNT_MISMATCH,settled gross differs by +456 cents
+I011,amount_mismatch,settlement,ST0003679,AMOUNT_MISMATCH,settled gross differs by +456 cents
+I012,amount_mismatch,ledger,L002067,AMOUNT_MISMATCH,settled gross differs by +456 cents
+I012,amount_mismatch,settlement,ST0002035,AMOUNT_MISMATCH,settled gross differs by +456 cents
+I013,amount_mismatch,ledger,L001252,AMOUNT_MISMATCH,settled gross differs by -444 cents
+I013,amount_mismatch,settlement,ST0001184,AMOUNT_MISMATCH,settled gross differs by -444 cents
+I014,amount_mismatch,ledger,L001876,AMOUNT_MISMATCH,settled gross differs by +284 cents
+I014,amount_mismatch,settlement,ST0001852,AMOUNT_MISMATCH,settled gross differs by +284 cents
+I015,amount_mismatch,ledger,L003937,AMOUNT_MISMATCH,settled gross differs by +418 cents
+I015,amount_mismatch,settlement,ST0003844,AMOUNT_MISMATCH,settled gross differs by +418 cents
+I016,amount_mismatch,ledger,L001653,AMOUNT_MISMATCH,settled gross differs by -436 cents
+I016,amount_mismatch,settlement,ST0001780,AMOUNT_MISMATCH,settled gross differs by -436 cents
+I017,amount_mismatch,ledger,L002577,AMOUNT_MISMATCH,settled gross differs by -488 cents
+I017,amount_mismatch,settlement,ST0002195,AMOUNT_MISMATCH,settled gross differs by -488 cents
+I018,amount_mismatch,ledger,L000914,AMOUNT_MISMATCH,settled gross differs by +95 cents
+I018,amount_mismatch,settlement,ST0001017,AMOUNT_MISMATCH,settled gross differs by +95 cents
+I019,amount_mismatch,ledger,L001636,AMOUNT_MISMATCH,settled gross differs by +486 cents
+I019,amount_mismatch,settlement,ST0001477,AMOUNT_MISMATCH,settled gross differs by +486 cents
+I020,amount_mismatch,ledger,L004103,AMOUNT_MISMATCH,settled gross differs by +386 cents
+I020,amount_mismatch,settlement,ST0003967,AMOUNT_MISMATCH,settled gross differs by +386 cents
+I021,amount_mismatch,ledger,L002782,AMOUNT_MISMATCH,settled gross differs by +447 cents
+I021,amount_mismatch,settlement,ST0002555,AMOUNT_MISMATCH,settled gross differs by +447 cents
+I022,amount_mismatch,ledger,L000569,AMOUNT_MISMATCH,settled gross differs by +360 cents
+I022,amount_mismatch,settlement,ST0000528,AMOUNT_MISMATCH,settled gross differs by +360 cents
+I023,amount_mismatch,ledger,L004994,AMOUNT_MISMATCH,settled gross differs by +258 cents
+I023,amount_mismatch,settlement,ST0004661,AMOUNT_MISMATCH,settled gross differs by +258 cents
+I024,amount_mismatch,ledger,L004797,AMOUNT_MISMATCH,settled gross differs by +39 cents
+I024,amount_mismatch,settlement,ST0004578,AMOUNT_MISMATCH,settled gross differs by +39 cents
+I025,amount_mismatch,ledger,L004660,AMOUNT_MISMATCH,settled gross differs by -66 cents
+I025,amount_mismatch,settlement,ST0004691,AMOUNT_MISMATCH,settled gross differs by -66 cents
+I026,late_settlement,ledger,L002177,LATE_SETTLEMENT,settled 6 business days after the sale
+I026,late_settlement,settlement,ST0003280,LATE_SETTLEMENT,settled 6 business days after the sale
+I027,late_settlement,ledger,L001347,LATE_SETTLEMENT,settled 10 business days after the sale
+I027,late_settlement,settlement,ST0003087,LATE_SETTLEMENT,settled 10 business days after the sale
+I028,late_settlement,ledger,L001699,LATE_SETTLEMENT,settled 6 business days after the sale
+I028,late_settlement,settlement,ST0002865,LATE_SETTLEMENT,settled 6 business days after the sale
+I029,late_settlement,ledger,L003955,LATE_SETTLEMENT,settled 7 business days after the sale
+I029,late_settlement,settlement,ST0005158,LATE_SETTLEMENT,settled 7 business days after the sale
+I030,late_settlement,ledger,L002787,LATE_SETTLEMENT,settled 9 business days after the sale
+I030,late_settlement,settlement,ST0004408,LATE_SETTLEMENT,settled 9 business days after the sale
+I031,late_settlement,ledger,L004390,LATE_SETTLEMENT,settled 5 business days after the sale
+I031,late_settlement,settlement,ST0005109,LATE_SETTLEMENT,settled 5 business days after the sale
+I032,late_settlement,ledger,L004227,LATE_SETTLEMENT,settled 8 business days after the sale
+I032,late_settlement,settlement,ST0005177,LATE_SETTLEMENT,settled 8 business days after the sale
+I033,late_settlement,ledger,L000395,LATE_SETTLEMENT,settled 5 business days after the sale
+I033,late_settlement,settlement,ST0001314,LATE_SETTLEMENT,settled 5 business days after the sale
+I034,late_settlement,ledger,L004154,LATE_SETTLEMENT,settled 8 business days after the sale
+I034,late_settlement,settlement,ST0005178,LATE_SETTLEMENT,settled 8 business days after the sale
+I035,late_settlement,ledger,L002602,LATE_SETTLEMENT,settled 7 business days after the sale
+I035,late_settlement,settlement,ST0003784,LATE_SETTLEMENT,settled 7 business days after the sale
+I036,late_settlement,ledger,L001830,LATE_SETTLEMENT,settled 6 business days after the sale
+I036,late_settlement,settlement,ST0002997,LATE_SETTLEMENT,settled 6 business days after the sale
+I037,late_settlement,ledger,L003371,LATE_SETTLEMENT,settled 6 business days after the sale
+I037,late_settlement,settlement,ST0004637,LATE_SETTLEMENT,settled 6 business days after the sale
+I038,late_settlement,ledger,L000194,LATE_SETTLEMENT,settled 7 business days after the sale
+I038,late_settlement,settlement,ST0001429,LATE_SETTLEMENT,settled 7 business days after the sale
+I039,late_settlement,ledger,L005131,LATE_SETTLEMENT,settled 5 business days after the sale
+I039,late_settlement,settlement,ST0005180,LATE_SETTLEMENT,settled 5 business days after the sale
+I040,late_settlement,ledger,L000597,LATE_SETTLEMENT,settled 10 business days after the sale
+I040,late_settlement,settlement,ST0002827,LATE_SETTLEMENT,settled 10 business days after the sale
+I041,late_settlement,ledger,L001377,LATE_SETTLEMENT,settled 8 business days after the sale
+I041,late_settlement,settlement,ST0002743,LATE_SETTLEMENT,settled 8 business days after the sale
+I042,late_settlement,ledger,L001761,LATE_SETTLEMENT,settled 5 business days after the sale
+I042,late_settlement,settlement,ST0002882,LATE_SETTLEMENT,settled 5 business days after the sale
+I043,late_settlement,ledger,L004360,LATE_SETTLEMENT,settled 8 business days after the sale
+I043,late_settlement,settlement,ST0005179,LATE_SETTLEMENT,settled 8 business days after the sale
+I044,late_settlement,ledger,L003582,LATE_SETTLEMENT,settled 5 business days after the sale
+I044,late_settlement,settlement,ST0004371,LATE_SETTLEMENT,settled 5 business days after the sale
+I045,late_settlement,ledger,L003103,LATE_SETTLEMENT,settled 10 business days after the sale
+I045,late_settlement,settlement,ST0005087,LATE_SETTLEMENT,settled 10 business days after the sale
+I046,missing_settlement,ledger,L000199,MISSING_SETTLEMENT,sale never settled (failed capture)
+I047,missing_settlement,ledger,L002682,MISSING_SETTLEMENT,sale never settled (failed capture)
+I048,missing_settlement,ledger,L001967,MISSING_SETTLEMENT,sale never settled (failed capture)
+I049,missing_settlement,ledger,L000962,MISSING_SETTLEMENT,sale never settled (failed capture)
+I050,missing_settlement,ledger,L000019,MISSING_SETTLEMENT,sale never settled (failed capture)
+I051,missing_settlement,ledger,L004544,MISSING_SETTLEMENT,sale never settled (failed capture)
+I052,missing_settlement,ledger,L004416,MISSING_SETTLEMENT,sale never settled (failed capture)
+I053,missing_settlement,ledger,L002230,MISSING_SETTLEMENT,sale never settled (failed capture)
+I054,missing_settlement,ledger,L003409,MISSING_SETTLEMENT,sale never settled (failed capture)
+I055,missing_settlement,ledger,L000897,MISSING_SETTLEMENT,sale never settled (failed capture)
+I056,missing_settlement,ledger,L002021,MISSING_SETTLEMENT,sale never settled (failed capture)
+I057,missing_settlement,ledger,L001870,MISSING_SETTLEMENT,sale never settled (failed capture)
+I058,missing_settlement,ledger,L003513,MISSING_SETTLEMENT,sale never settled (failed capture)
+I059,missing_settlement,ledger,L002204,MISSING_SETTLEMENT,sale never settled (failed capture)
+I060,missing_settlement,ledger,L000190,MISSING_SETTLEMENT,sale never settled (failed capture)
+I061,missing_settlement,ledger,L002777,MISSING_SETTLEMENT,sale never settled (failed capture)
+I062,missing_settlement,ledger,L003939,MISSING_SETTLEMENT,sale never settled (failed capture)
+I063,missing_settlement,ledger,L002145,MISSING_SETTLEMENT,sale never settled (failed capture)
+I064,missing_settlement,ledger,L000555,MISSING_SETTLEMENT,sale never settled (failed capture)
+I065,missing_settlement,ledger,L004518,MISSING_SETTLEMENT,sale never settled (failed capture)
+I066,missing_settlement,ledger,L000424,MISSING_SETTLEMENT,sale never settled (failed capture)
+I067,missing_settlement,ledger,L000961,MISSING_SETTLEMENT,sale never settled (failed capture)
+I068,missing_settlement,ledger,L005146,MISSING_SETTLEMENT,sale never settled (failed capture)
+I069,missing_settlement,ledger,L001996,MISSING_SETTLEMENT,sale never settled (failed capture)
+I070,missing_settlement,ledger,L001568,MISSING_SETTLEMENT,sale never settled (failed capture)
+I071,missing_settlement,ledger,L003233,MISSING_SETTLEMENT,sale never settled (failed capture)
+I072,missing_settlement,ledger,L000252,MISSING_SETTLEMENT,sale never settled (failed capture)
+I073,missing_settlement,ledger,L003981,MISSING_SETTLEMENT,sale never settled (failed capture)
+I074,missing_settlement,ledger,L002930,MISSING_SETTLEMENT,sale never settled (failed capture)
+I075,missing_settlement,ledger,L001586,MISSING_SETTLEMENT,sale never settled (failed capture)
+I076,ambiguous_pair,ledger,L002546,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I076,ambiguous_pair,ledger,L002569,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I076,ambiguous_pair,settlement,ST0002570,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I076,ambiguous_pair,settlement,ST0002026,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I077,ambiguous_pair,ledger,L001379,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I077,ambiguous_pair,ledger,L001402,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I077,ambiguous_pair,settlement,ST0001341,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I077,ambiguous_pair,settlement,ST0001329,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I078,ambiguous_pair,ledger,L003725,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I078,ambiguous_pair,ledger,L003772,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I078,ambiguous_pair,settlement,ST0003461,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I078,ambiguous_pair,settlement,ST0003824,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I079,ambiguous_pair,ledger,L000089,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I079,ambiguous_pair,ledger,L000130,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I079,ambiguous_pair,settlement,ST0000138,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I079,ambiguous_pair,settlement,ST0000005,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I080,ambiguous_pair,ledger,L002724,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I080,ambiguous_pair,ledger,L002740,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I080,ambiguous_pair,settlement,ST0002690,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I080,ambiguous_pair,settlement,ST0002612,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I081,ambiguous_pair,ledger,L000162,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I081,ambiguous_pair,ledger,L000215,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I081,ambiguous_pair,settlement,ST0000129,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I081,ambiguous_pair,settlement,ST0000063,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I082,ambiguous_pair,ledger,L002060,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I082,ambiguous_pair,ledger,L002072,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I082,ambiguous_pair,settlement,ST0001882,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I082,ambiguous_pair,settlement,ST0002137,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I083,ambiguous_pair,ledger,L001304,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I083,ambiguous_pair,ledger,L001345,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I083,ambiguous_pair,settlement,ST0001116,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I083,ambiguous_pair,settlement,ST0001076,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I084,ambiguous_pair,ledger,L001702,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I084,ambiguous_pair,ledger,L001759,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I084,ambiguous_pair,settlement,ST0001520,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I084,ambiguous_pair,settlement,ST0001478,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I085,ambiguous_pair,ledger,L003238,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I085,ambiguous_pair,ledger,L003271,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I085,ambiguous_pair,settlement,ST0003547,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I085,ambiguous_pair,settlement,ST0003288,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I086,ambiguous_pair,ledger,L003993,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I086,ambiguous_pair,ledger,L004031,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I086,ambiguous_pair,settlement,ST0003777,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I086,ambiguous_pair,settlement,ST0003903,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I087,ambiguous_pair,ledger,L004512,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I087,ambiguous_pair,ledger,L004549,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I087,ambiguous_pair,settlement,ST0004447,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I087,ambiguous_pair,settlement,ST0004569,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I088,ambiguous_pair,ledger,L004414,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I088,ambiguous_pair,ledger,L004449,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I088,ambiguous_pair,settlement,ST0005041,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I088,ambiguous_pair,settlement,ST0004296,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I089,ambiguous_pair,ledger,L000790,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I089,ambiguous_pair,ledger,L000841,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I089,ambiguous_pair,settlement,ST0000688,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I089,ambiguous_pair,settlement,ST0001380,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I090,ambiguous_pair,ledger,L000891,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I090,ambiguous_pair,ledger,L000899,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I090,ambiguous_pair,settlement,ST0000995,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I090,ambiguous_pair,settlement,ST0001064,AMBIGUOUS_CANDIDATES,"same card, same amount, same day, no reference"
+I091,duplicate_ledger,ledger,L001584,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I092,duplicate_ledger,ledger,L003829,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I093,duplicate_ledger,ledger,L005174,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I094,duplicate_ledger,ledger,L000792,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I095,duplicate_ledger,ledger,L002096,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I096,duplicate_ledger,ledger,L003096,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I097,duplicate_ledger,ledger,L000819,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I098,duplicate_ledger,ledger,L005012,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I099,duplicate_ledger,ledger,L000461,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I100,duplicate_ledger,ledger,L002243,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I101,duplicate_ledger,ledger,L003064,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I102,duplicate_ledger,ledger,L001533,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I103,duplicate_ledger,ledger,L002030,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I104,duplicate_ledger,ledger,L001580,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I105,duplicate_ledger,ledger,L001037,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I106,duplicate_ledger,ledger,L004838,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I107,duplicate_ledger,ledger,L000886,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I108,duplicate_ledger,ledger,L003122,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I109,duplicate_ledger,ledger,L000561,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I110,duplicate_ledger,ledger,L002852,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I111,duplicate_ledger,ledger,L003783,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I112,duplicate_ledger,ledger,L001946,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I113,duplicate_ledger,ledger,L004943,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I114,duplicate_ledger,ledger,L001332,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I115,duplicate_ledger,ledger,L004262,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I116,duplicate_ledger,ledger,L001030,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I117,duplicate_ledger,ledger,L004778,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I118,duplicate_ledger,ledger,L000998,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I119,duplicate_ledger,ledger,L004656,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I120,duplicate_ledger,ledger,L003005,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I121,duplicate_ledger,ledger,L002618,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I122,duplicate_ledger,ledger,L000906,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I123,duplicate_ledger,ledger,L001068,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I124,duplicate_ledger,ledger,L003094,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I125,duplicate_ledger,ledger,L002185,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I126,duplicate_ledger,ledger,L002435,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I127,duplicate_ledger,ledger,L003481,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I128,duplicate_ledger,ledger,L002921,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I129,duplicate_ledger,ledger,L002089,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I130,duplicate_ledger,ledger,L002924,DUPLICATE_LEDGER,POS retry of an earlier sale in the same minute
+I131,duplicate_settlement,settlement,ST0002952,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I132,duplicate_settlement,settlement,ST0004700,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I133,duplicate_settlement,settlement,ST0001770,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I134,duplicate_settlement,settlement,ST0003839,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I135,duplicate_settlement,settlement,ST0000718,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I136,duplicate_settlement,settlement,ST0003006,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I137,duplicate_settlement,settlement,ST0004908,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I138,duplicate_settlement,settlement,ST0004081,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I139,duplicate_settlement,settlement,ST0003388,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I140,duplicate_settlement,settlement,ST0004696,DUPLICATE_SETTLEMENT,settlement line repeated in the processor file
+I141,chargeback,settlement,ST0004824,CHARGEBACK,disputed sale reversed
+I142,chargeback,settlement,ST0004287,CHARGEBACK,disputed sale reversed
+I143,chargeback,settlement,ST0005183,CHARGEBACK,disputed sale reversed
+I144,chargeback,settlement,ST0004288,CHARGEBACK,disputed sale reversed
+I145,chargeback,settlement,ST0005160,CHARGEBACK,disputed sale reversed
+I146,chargeback,settlement,ST0003080,CHARGEBACK,disputed sale reversed
+I147,chargeback,settlement,ST0005182,CHARGEBACK,disputed sale reversed
+I148,chargeback,settlement,ST0005181,CHARGEBACK,disputed sale reversed
+I149,orphan_refund,settlement,ST0004285,ORPHAN_REFUND,refund with no link to a known sale
+I150,orphan_refund,settlement,ST0003647,ORPHAN_REFUND,refund with no link to a known sale
+I151,orphan_refund,settlement,ST0001643,ORPHAN_REFUND,refund with no link to a known sale
+I152,orphan_refund,settlement,ST0001983,ORPHAN_REFUND,refund with no link to a known sale
+I153,orphan_refund,settlement,ST0003241,ORPHAN_REFUND,refund with no link to a known sale
+I154,orphan_refund,settlement,ST0001183,ORPHAN_REFUND,refund with no link to a known sale
+I155,orphan_refund,settlement,ST0002905,ORPHAN_REFUND,refund with no link to a known sale
+I156,orphan_refund,settlement,ST0002412,ORPHAN_REFUND,refund with no link to a known sale
+I157,orphan_refund,settlement,ST0002697,ORPHAN_REFUND,refund with no link to a known sale
+I158,orphan_refund,settlement,ST0001171,ORPHAN_REFUND,refund with no link to a known sale
+I159,orphan_refund,settlement,ST0000770,ORPHAN_REFUND,refund with no link to a known sale
+I160,orphan_refund,settlement,ST0003656,ORPHAN_REFUND,refund with no link to a known sale
+I161,orphan_refund,settlement,ST0001180,ORPHAN_REFUND,refund with no link to a known sale
+I162,orphan_refund,settlement,ST0002421,ORPHAN_REFUND,refund with no link to a known sale
+I163,orphan_refund,settlement,ST0003075,ORPHAN_REFUND,refund with no link to a known sale
+I164,missing_ledger,settlement,ST0002467,MISSING_LEDGER,manual processor entry with no POS sale
+I165,missing_ledger,settlement,ST0000411,MISSING_LEDGER,manual processor entry with no POS sale
+I166,missing_ledger,settlement,ST0000816,MISSING_LEDGER,manual processor entry with no POS sale
+I167,missing_ledger,settlement,ST0004994,MISSING_LEDGER,manual processor entry with no POS sale
+I168,missing_ledger,settlement,ST0002304,MISSING_LEDGER,manual processor entry with no POS sale
+I169,missing_ledger,settlement,ST0000449,MISSING_LEDGER,manual processor entry with no POS sale
+I170,missing_ledger,settlement,ST0004222,MISSING_LEDGER,manual processor entry with no POS sale
+I171,missing_ledger,settlement,ST0001768,MISSING_LEDGER,manual processor entry with no POS sale
+I172,missing_ledger,settlement,ST0001695,MISSING_LEDGER,manual processor entry with no POS sale
+I173,missing_ledger,settlement,ST0004481,MISSING_LEDGER,manual processor entry with no POS sale
+I174,missing_ledger,settlement,ST0004093,MISSING_LEDGER,manual processor entry with no POS sale
+I175,missing_ledger,settlement,ST0001854,MISSING_LEDGER,manual processor entry with no POS sale
+I176,missing_ledger,settlement,ST0003912,MISSING_LEDGER,manual processor entry with no POS sale
+I177,missing_ledger,settlement,ST0003992,MISSING_LEDGER,manual processor entry with no POS sale
+I178,missing_ledger,settlement,ST0000170,MISSING_LEDGER,manual processor entry with no POS sale
+I179,malformed,ledger,L900001,QUARANTINED,txn_ts is not a valid timestamp
+I180,malformed,ledger,L900002,QUARANTINED,amount_cents is not an integer
+I181,malformed,ledger,L900003,QUARANTINED,card_last4 missing
+I182,malformed,ledger,L900004,QUARANTINED,unknown txn_type
+I183,malformed,ledger,L900005,QUARANTINED,store_id missing
+I184,malformed,ledger,L900006,QUARANTINED,sale with a negative amount
+I185,malformed,settlement,ST9000001,QUARANTINED,net_cents is not gross - fee
+I186,malformed,settlement,ST9000002,QUARANTINED,settled_date is not a valid date
+I187,malformed,settlement,ST9000003,QUARANTINED,payment_ref missing
+I188,malformed,settlement,ST9000004,QUARANTINED,gross_cents is not an integer

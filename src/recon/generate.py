@@ -14,6 +14,16 @@ Planted issues (each lands on its own rows, never on top of another issue)
   the reason code the engine should give it. true_pairs.csv lists every
   genuine ledger/settlement pair so the eval can check that nothing was paired
   with the wrong partner.
+
+Profiles
+  standard  the dataset above.
+  stress    the same, plus two things real data has and the rules handle
+            imperfectly: about 10% of sales come from regular customers who
+            buy the same amount with the same card again and again, and a
+            quarter of the duplicate POS rows land in the next minute. The
+            regulars' repeat purchases are NOT in the ground truth, because
+            nothing is wrong with them; when the engine sends them to review
+            the eval counts it against precision and the clean-pair rate.
 """
 
 from __future__ import annotations
@@ -26,6 +36,7 @@ from random import Random
 from zoneinfo import ZoneInfo
 
 DEFAULT_SEED = 20261221
+PROFILES = ("standard", "stress")
 TZ = ZoneInfo("Australia/Melbourne")
 START = dt.date(2026, 11, 1)
 DAYS = 30
@@ -82,6 +93,7 @@ class LedgerRow:
     ref_captured: bool  # did the POS store the reference?
     txn_type: str = "sale"
     is_copy: bool = False
+    regular: bool = False  # stress profile: a repeat customer
     ledger_id: str = ""
     settlement: SettlementRow | None = None
     raw: dict | None = None  # malformed rows are written verbatim
@@ -122,7 +134,10 @@ def add_business_days(day: dt.date, n: int) -> dt.date:
 
 
 class Generator:
-    def __init__(self, seed: int = DEFAULT_SEED) -> None:
+    def __init__(self, seed: int = DEFAULT_SEED, profile: str = "standard") -> None:
+        if profile not in PROFILES:
+            raise ValueError(f"unknown profile {profile!r}; choose from {PROFILES}")
+        self.profile = profile
         self.rng = Random(seed)
         self.used_refs: set[str] = set()
         self.ledger: list[LedgerRow] = []
@@ -180,7 +195,7 @@ class Generator:
         return s
 
     def pick(self, pool: list[LedgerRow], n: int, used: set[int], cond=lambda r: True):
-        eligible = [r for r in pool if id(r) not in used and cond(r)]
+        eligible = [r for r in pool if id(r) not in used and not r.regular and cond(r)]
         chosen = self.rng.sample(eligible, n)
         used.update(id(r) for r in chosen)
         return chosen
@@ -205,6 +220,9 @@ class Generator:
                     ref_captured=rng.random() < REF_CAPTURE_RATE,
                 )
             )
+
+        if self.profile == "stress":
+            self._make_regulars(sales)
 
         used: set[int] = set()
 
@@ -254,7 +272,10 @@ class Generator:
         mismatched = self.pick(sales, PLANTED["amount_mismatch"], used, lambda r: r.ref_captured)
         late = self.pick(sales, PLANTED["late_settlement"], used)
         dup_ledger = self.pick(
-            sales, PLANTED["duplicate_ledger"], used, lambda r: r.ts.second <= 50
+            sales,
+            PLANTED["duplicate_ledger"],
+            used,
+            (lambda r: True) if self.profile == "stress" else (lambda r: r.ts.second <= 50),
         )
         dup_settlement = self.pick(sales, PLANTED["duplicate_settlement"], used)
         charged_back = self.pick(sales, PLANTED["chargeback"], used)
@@ -338,7 +359,7 @@ class Generator:
         for row in dup_ledger:
             copy = LedgerRow(
                 store_id=row.store_id,
-                ts=row.ts + dt.timedelta(seconds=rng.randint(1, 59 - row.ts.second)),
+                ts=row.ts + dt.timedelta(seconds=self._retry_delay(row)),
                 amount=row.amount,
                 card=row.card,
                 processor_ref=row.processor_ref,
@@ -440,6 +461,26 @@ class Generator:
             s.settlement_id = f"ST{i:07d}"
 
         self._add_malformed(days)
+
+    def _make_regulars(self, sales: list[LedgerRow]) -> None:
+        """Stress profile: turn about 10% of sales into regulars' repeat purchases."""
+        rng = self.rng
+        regulars = [
+            (self.card(), self.store(), [rng.randint(350, 900), rng.randint(1100, 2400)])
+            for _ in range(40)
+        ]
+        for row in rng.sample(sales, len(sales) // 10):
+            card, store, usual = rng.choice(regulars)
+            row.card, row.store_id, row.amount = card, store, rng.choice(usual)
+            row.regular = True
+
+    def _retry_delay(self, row: LedgerRow) -> int:
+        """Seconds between a sale and its duplicate POS row."""
+        if self.profile == "stress" and self.rng.random() < 0.25:
+            return 60 - row.ts.second + self.rng.randint(0, 20)  # lands in the next minute
+        if row.ts.second > 58:
+            return 60 - row.ts.second  # stress profile only; next minute, unavoidable
+        return self.rng.randint(1, 59 - row.ts.second)
 
     def _add_malformed(self, days: list[dt.date]) -> None:
         rng = self.rng
@@ -565,10 +606,10 @@ def _write(path: Path, header: list[str], rows) -> int:
     return n
 
 
-def generate(out_dir: Path, seed: int = DEFAULT_SEED) -> dict[str, int]:
+def generate(out_dir: Path, seed: int = DEFAULT_SEED, profile: str = "standard") -> dict[str, int]:
     """Write ledger.csv, settlement.csv, ground_truth.csv and true_pairs.csv."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    g = Generator(seed)
+    g = Generator(seed, profile)
     g.build()
     return {
         "ledger": _write(out_dir / "ledger.csv", LEDGER_COLUMNS, g.ledger_records()),

@@ -1,0 +1,130 @@
+{
+  "run_id": "30460222e70e",
+  "records": 10398,
+  "by_tier": {
+    "auto_cleared": 7036,
+    "flagged": 2938,
+    "review": 424
+  },
+  "paired_records": 9974,
+  "codes": [
+    {
+      "code": "DUPLICATE_LEDGER",
+      "planted": 40,
+      "predicted": 31,
+      "true_positive": 31,
+      "precision": 1.0,
+      "recall": 0.775
+    },
+    {
+      "code": "DUPLICATE_SETTLEMENT",
+      "planted": 10,
+      "predicted": 10,
+      "true_positive": 10,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "AMOUNT_MISMATCH",
+      "planted": 50,
+      "predicted": 50,
+      "true_positive": 50,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "LATE_SETTLEMENT",
+      "planted": 40,
+      "predicted": 40,
+      "true_positive": 40,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "MISSING_SETTLEMENT",
+      "planted": 30,
+      "predicted": 30,
+      "true_positive": 30,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "MISSING_LEDGER",
+      "planted": 15,
+      "predicted": 15,
+      "true_positive": 15,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "ORPHAN_REFUND",
+      "planted": 15,
+      "predicted": 15,
+      "true_positive": 15,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "CHARGEBACK",
+      "planted": 8,
+      "predicted": 8,
+      "true_positive": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    {
+      "code": "AMBIGUOUS_CANDIDATES",
+      "planted": 60,
+      "predicted": 305,
+      "true_positive": 60,
+      "precision": 0.19672131147540983,
+      "recall": 1.0
+    },
+    {
+      "code": "QUARANTINED",
+      "planted": 10,
+      "predicted": 10,
+      "true_positive": 10,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "wrongly_cleared": 0,
+  "wrong_pairs_cleared": 0,
+  "wrong_pairs_flagged": 0,
+  "clean_ref_pairs": 3523,
+  "clean_ref_auto_cleared": 3518,
+  "clean_no_ref_pairs": 1537,
+  "clean_no_ref_matched": 1424,
+  "non_cleared": 1893,
+  "non_cleared_explained": 1893,
+  "match_rate": 0.959222927486055,
+  "auto_clear_rate": 0.6766685901134833,
+  "clean_pairs_correct": 0.9766798418972332,
+  "goals": [
+    {
+      "goal": "G1 clean pairs matched to the right partner",
+      "target": "\u2265 99%",
+      "actual": "97.7%",
+      "met": false
+    },
+    {
+      "goal": "G2 planted issues, worst code",
+      "target": "recall \u2265 95%, precision \u2265 90%",
+      "actual": "recall 77.5%, precision 19.7%",
+      "met": false
+    },
+    {
+      "goal": "G3 planted records or wrong pairs auto-cleared",
+      "target": "0",
+      "actual": "0",
+      "met": true
+    },
+    {
+      "goal": "G4 non-cleared records with reason code and rule",
+      "target": "100%",
+      "actual": "100.0%",
+      "met": true
+    }
+  ]
+}

@@ -24,9 +24,10 @@ def main() -> None:
 def generate(
     out: Path = typer.Option(DATA, help="Output folder."),
     seed: int = typer.Option(gen.DEFAULT_SEED, help="Random seed."),
+    profile: str = typer.Option("standard", help="standard or stress."),
 ) -> None:
     """Write the synthetic ledger, settlement file and ground truth."""
-    counts = gen.generate(out, seed)
+    counts = gen.generate(out, seed, profile)
     for name, n in counts.items():
         typer.echo(f"{name + '.csv':<18} {n:>6} rows")
 
@@ -56,15 +57,16 @@ def run(
 def eval_(
     truth: Path = typer.Option(DATA / "ground_truth.csv", help="Ground truth from the generator."),
     pairs: Path = typer.Option(DATA / "true_pairs.csv", help="Genuine pairs from the generator."),
-    out: Path = typer.Option(Path("eval/results.md"), help="Markdown report."),
+    out: Path = typer.Option(Path("eval/results.md"), help="Markdown report (and .json)."),
     readme: Path = typer.Option(Path("README.md"), help="README to update between eval markers."),
+    update_readme: bool = typer.Option(True, help="Write the summary into the README."),
     strict: bool = typer.Option(False, help="Exit 1 if any goal (G1-G4) is missed."),
 ) -> None:
     """Score the latest run against the ground truth."""
     with db.connect() as conn:
         r = ev.evaluate(conn, truth, pairs)
-    ev.write_outputs(r, out, out.with_suffix(".json"))
-    if readme.exists() and ev.update_readme(readme, r):
+    ev.write_outputs(r, out, out.with_suffix(".json"), truth.parent.as_posix())
+    if update_readme and readme.exists() and ev.update_readme(readme, r):
         typer.echo(f"updated {readme}")
     typer.echo(ev.summary_table(r))
     typer.echo("")
