@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS recon_result (
   rule_id            text NOT NULL,
   amount_diff_cents  integer,
   days_diff          integer,
-  candidate_ids      text[],
+  related_ids        text[],   -- kept original of a duplicate, or the candidates of an ambiguous match
   original_ledger_id text,
   quarantine_id      bigint,
   -- G4: anything that is not auto-cleared must say why.

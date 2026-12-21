@@ -58,7 +58,7 @@ def results(conn, run_id: str) -> dict[str, dict]:
     """{record id: result row}; a paired result appears under both ids."""
     cur = conn.execute(
         "SELECT ledger_id, settlement_id, tier, match_pass, reason_code, rule_id,"
-        " amount_diff_cents, days_diff, candidate_ids, original_ledger_id"
+        " amount_diff_cents, days_diff, related_ids, original_ledger_id"
         " FROM recon_result WHERE run_id = %s",
         (run_id,),
     )
@@ -70,3 +70,8 @@ def results(conn, run_id: str) -> dict[str, dict]:
             if key:
                 out[key] = r
     return out
+
+
+def reason(res: dict[str, dict], record_id: str) -> str | None:
+    """Reason code for a record, or None if it has no result yet."""
+    return res.get(record_id, {}).get("reason_code")
