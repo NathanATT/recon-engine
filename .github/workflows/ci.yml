@@ -31,6 +31,50 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[dev]"
-      - run: ruff check .
-      - run: ruff format --check .
-      - run: pytest -q
+
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Unit tests (one fixture per pass)
+        run: pytest -q
+
+      - name: Generator reproduces the committed datasets byte for byte
+        run: |
+          recon generate --out /tmp/standard
+          recon generate --profile stress --out /tmp/stress
+          for f in ledger settlement ground_truth true_pairs; do
+            cmp data/$f.csv /tmp/standard/$f.csv
+            cmp data/stress/$f.csv /tmp/stress/$f.csv
+          done
+
+      - name: Eval on the stress dataset (nothing wrongly auto-cleared)
+        run: |
+          recon run --ledger data/stress/ledger.csv --settlement data/stress/settlement.csv
+          recon eval --truth data/stress/ground_truth.csv --pairs data/stress/true_pairs.csv \
+            --out eval/results-stress.md --no-update-readme --strict-safety
+
+      - name: Eval on the standard dataset (all goals G1-G4)
+        run: |
+          recon run --timings
+          recon eval --strict
+          recon export
+
+      - name: Committed results match this run
+        run: git diff --exit-code -- eval README.md scorecard/data.json scorecard/data.js
+
+      - name: Screenshot the scorecard
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+          python scripts/screenshot.py scorecard/index.html scorecard-screenshot/scorecard.png
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-and-scorecard
+          path: |
+            eval/
+            scorecard/
+            scorecard-screenshot/
