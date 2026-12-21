@@ -46,7 +46,7 @@ def sha256_file(path: Path) -> str:
 
 
 def make_run_id(ledger_sha: str, settlement_sha: str) -> str:
-    """Same inputs and same rules give the same run id (NFR2)."""
+    """Same inputs and same rules give the same run id."""
     h = hashlib.sha256()
     h.update(ledger_sha.encode())
     h.update(settlement_sha.encode())
@@ -122,3 +122,37 @@ def run(conn: psycopg.Connection, ledger: Path, settlement: Path) -> RunSummary:
         )
 
     return RunSummary(run_id, ledger_rows, settlement_rows, by_tier, by_reason, timings)
+
+
+def explain_step(conn: psycopg.Connection, ledger: Path, settlement: Path, step: str) -> str:
+    """EXPLAIN ANALYZE one step on real data, then roll everything back.
+
+    Runs the load and every step before `step` (for example "32_pass3_tolerance")
+    so the step sees exactly what it would in a normal run.
+    """
+    db.apply_schema(conn)
+    run_id = "explain"
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "TRUNCATE stg_ledger, stg_settlement, ledger_txn, settlement_line RESTART IDENTITY"
+            )
+            cur.execute("DELETE FROM recon_run WHERE run_id = %s", (run_id,))
+            cur.execute(
+                "INSERT INTO recon_run (run_id, ledger_sha256, settlement_sha256)"
+                " VALUES (%s, '', '')",
+                (run_id,),
+            )
+            cur.execute("SELECT set_config('recon.run_id', %s, false)", (run_id,))
+            _copy(cur, "stg_ledger", LEDGER_COLUMNS, ledger)
+            _copy(cur, "stg_settlement", SETTLEMENT_COLUMNS, settlement)
+            cur.execute("ANALYZE")
+            for path in step_files():
+                if path.stem == step:
+                    sql = path.read_text()
+                    plan = cur.execute(f"EXPLAIN (ANALYZE, COSTS OFF, TIMING ON) {sql}").fetchall()
+                    return "\n".join(r[0] for r in plan)
+                cur.execute(path.read_text())
+        raise ValueError(f"no step named {step}")
+    finally:
+        conn.rollback()

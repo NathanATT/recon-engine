@@ -1,4 +1,4 @@
-"""Score a reconciliation run against the generator's ground truth (FR10-FR12).
+"""Score a reconciliation run against the generator's ground truth.
 
 For every planted reason code: precision and recall over individual records
 (a paired result counts for both its ledger row and its settlement line).
@@ -9,6 +9,7 @@ non-cleared record must carry a reason code and the rule that produced it.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import asdict, dataclass
@@ -94,25 +95,25 @@ class EvalResult:
         worst_r = min((c.recall or 0) for c in self.codes)
         return [
             (
-                "G1 clean pairs matched to the right partner",
+                "Clean pairs matched to the right partner",
                 "≥ 99%",
                 pct(self.clean_pairs_correct),
                 self.clean_pairs_correct >= TARGET_CLEAN_PAIRS,
             ),
             (
-                "G2 planted issues, worst code",
+                "Planted issues found (worst reason code)",
                 "recall ≥ 95%, precision ≥ 90%",
                 f"recall {pct(worst_r)}, precision {pct(worst_p)}",
                 all(c.passes for c in self.codes),
             ),
             (
-                "G3 planted records or wrong pairs auto-cleared",
+                "Planted records or wrong pairs auto-cleared",
                 "0",
                 str(self.wrongly_cleared + self.wrong_pairs_cleared),
                 self.wrongly_cleared + self.wrong_pairs_cleared == 0,
             ),
             (
-                "G4 non-cleared records with reason code and rule",
+                "Exceptions with a reason code and rule",
                 "100%",
                 pct(self.explained_rate),
                 self.explained_rate == 1.0,
@@ -122,6 +123,11 @@ class EvalResult:
     @property
     def all_goals_met(self) -> bool:
         return all(met for *_, met in self.goals())
+
+    @property
+    def safety_goals_met(self) -> bool:
+        """Nothing wrongly auto-cleared and every exception explained."""
+        return all(met for *_, met in self.goals()[2:])
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -251,9 +257,16 @@ def evaluate(
     conn: psycopg.Connection, truth_path: Path, pairs_path: Path, run_id: str | None = None
 ) -> EvalResult:
     run_id = run_id or latest_run_id(conn)
-    ledger_rows, settlement_rows = conn.execute(
-        "SELECT ledger_rows, settlement_rows FROM recon_run WHERE run_id = %s", (run_id,)
+    ledger_rows, settlement_rows, ledger_sha = conn.execute(
+        "SELECT ledger_rows, settlement_rows, ledger_sha256 FROM recon_run WHERE run_id = %s",
+        (run_id,),
     ).fetchone()
+    # Guard against scoring a run against another dataset's ground truth.
+    ledger_csv = truth_path.parent / "ledger.csv"
+    if ledger_csv.exists() and hashlib.sha256(ledger_csv.read_bytes()).hexdigest() != ledger_sha:
+        raise RuntimeError(
+            f"Run {run_id} was not made from {ledger_csv}. Run `recon run` on that dataset first."
+        )
     truth = pd.read_csv(truth_path, dtype=str)
     pairs = pd.read_csv(pairs_path, dtype=str)
     return score(run_id, ledger_rows + settlement_rows, load_results(conn, run_id), truth, pairs)

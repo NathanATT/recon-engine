@@ -1,5 +1,5 @@
 {
-  "run_id": "bce6f36a7732",
+  "run_id": "815daa4bb733",
   "records": 10398,
   "by_tier": {
     "auto_cleared": 7102,
@@ -103,25 +103,25 @@
   "clean_pairs_correct": 1.0,
   "goals": [
     {
-      "goal": "G1 clean pairs matched to the right partner",
+      "goal": "Clean pairs matched to the right partner",
       "target": "\u2265 99%",
       "actual": "100.0%",
       "met": true
     },
     {
-      "goal": "G2 planted issues, worst code",
+      "goal": "Planted issues found (worst reason code)",
       "target": "recall \u2265 95%, precision \u2265 90%",
       "actual": "recall 100.0%, precision 100.0%",
       "met": true
     },
     {
-      "goal": "G3 planted records or wrong pairs auto-cleared",
+      "goal": "Planted records or wrong pairs auto-cleared",
       "target": "0",
       "actual": "0",
       "met": true
     },
     {
-      "goal": "G4 non-cleared records with reason code and rule",
+      "goal": "Exceptions with a reason code and rule",
       "target": "100%",
       "actual": "100.0%",
       "met": true

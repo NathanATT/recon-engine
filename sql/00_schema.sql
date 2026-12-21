@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS recon_result (
   related_ids        text[],   -- kept original of a duplicate, or the candidates of an ambiguous match
   original_ledger_id text,
   quarantine_id      bigint,
-  -- G4: anything that is not auto-cleared must say why.
+  -- Anything that is not auto-cleared must say why.
   CHECK ((tier = 'auto_cleared') = (reason_code IS NULL))
 );
 

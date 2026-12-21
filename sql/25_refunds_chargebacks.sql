@@ -1,4 +1,4 @@
--- Step 25: refunds and chargebacks (FR6), before the matching passes.
+-- Step 25: refunds and chargebacks, before the matching passes.
 --
 -- A chargeback is money taken back by the card holder's bank. It always needs
 -- a person, so it goes to review as CHARGEBACK (step 40 links it to the

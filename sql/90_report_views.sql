@@ -1,4 +1,4 @@
--- Reporting views for the scorecard (FR7). They read the latest finished run;
+-- Reporting views for the scorecard. They read the latest finished run;
 -- the working tables (ledger_txn, settlement_line, quarantine) hold that run's
 -- inputs.
 

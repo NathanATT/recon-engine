@@ -1,4 +1,4 @@
--- Step 32: pass 3, tolerance match on a unique candidate (FR5).
+-- Step 32: pass 3, tolerance match on a unique candidate.
 --
 -- No shared reference, so a sale and a settlement line are paired on card
 -- last 4 + gross amount + timing (tolerance_candidates). Being the nearest

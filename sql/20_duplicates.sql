@@ -1,4 +1,4 @@
--- Step 20: duplicate detection, before any matching (FR3).
+-- Step 20: duplicate detection, before any matching.
 --
 -- Ledger: a POS retry or double import shows up as the same store, amount and
 -- card again within seconds. Rows are ordered per (store, amount, card) with

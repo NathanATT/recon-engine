@@ -55,7 +55,7 @@ jobs:
           recon eval --truth data/stress/ground_truth.csv --pairs data/stress/true_pairs.csv \
             --out eval/results-stress.md --no-update-readme --strict-safety
 
-      - name: Eval on the standard dataset (all goals G1-G4)
+      - name: Eval on the standard dataset (every goal must pass)
         run: |
           recon run --timings
           recon eval --strict

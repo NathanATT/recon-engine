@@ -1,4 +1,4 @@
--- Step 10: ingest validation (FR1, FR2).
+-- Step 10: ingest validation.
 --
 -- The CSVs are already in stg_ledger / stg_settlement as text (COPY). Each
 -- staged row is checked against the rules below, in order. A row that passes

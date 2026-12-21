@@ -60,10 +60,10 @@ def eval_(
     out: Path = typer.Option(Path("eval/results.md"), help="Markdown report (and .json)."),
     readme: Path = typer.Option(Path("README.md"), help="README to update between eval markers."),
     update_readme: bool = typer.Option(True, help="Write the summary into the README."),
-    strict: bool = typer.Option(False, help="Exit 1 if any goal (G1-G4) is missed."),
+    strict: bool = typer.Option(False, help="Exit 1 if any goal is missed."),
     strict_safety: bool = typer.Option(
         False,
-        help="Exit 1 only if something was wrongly auto-cleared or left unexplained (G3, G4).",
+        help="Exit 1 only if something was wrongly auto-cleared or left unexplained.",
     ),
 ) -> None:
     """Score the latest run against the ground truth."""
@@ -81,7 +81,7 @@ def eval_(
     if strict and not r.all_goals_met:
         typer.echo("one or more goals missed", err=True)
         raise typer.Exit(1)
-    if strict_safety and not all(met for goal, *_, met in r.goals() if goal[:2] in ("G3", "G4")):
+    if strict_safety and not r.safety_goals_met:
         typer.echo("something was wrongly auto-cleared or left unexplained", err=True)
         raise typer.Exit(1)
 
@@ -99,6 +99,17 @@ def export_(
         data = export.build(conn, eval_json)
     export.write(data, out)
     typer.echo(f"wrote {out} ({len(data['exceptions'])} exceptions)")
+
+
+@app.command()
+def explain(
+    step: str = typer.Option("32_pass3_tolerance", help="SQL step to explain."),
+    ledger: Path = typer.Option(DATA / "ledger.csv"),
+    settlement: Path = typer.Option(DATA / "settlement.csv"),
+) -> None:
+    """EXPLAIN ANALYZE one pipeline step on real data (rolled back afterwards)."""
+    with db.connect() as conn:
+        typer.echo(pipeline.explain_step(conn, ledger, settlement, step))
 
 
 if __name__ == "__main__":
