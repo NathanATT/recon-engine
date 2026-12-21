@@ -24,16 +24,27 @@ def _default(o):
     raise TypeError(type(o))
 
 
+# Every ORDER BY ends in a unique key and uses the C collation, so the export is
+# byte-identical on any PostgreSQL server (CI checks this).
+
+
 def build(conn: psycopg.Connection, eval_json: Path | None = None) -> dict:
     run = _rows(conn, "SELECT run_id, ledger_rows, settlement_rows, as_of_date FROM latest_run")
     if not run:
         raise RuntimeError("No finished run found. Run `recon run` first.")
     data = {
         "run": run[0],
-        "tiers": _rows(conn, "SELECT * FROM v_tier_summary ORDER BY records DESC"),
-        "reasons": _rows(conn, "SELECT * FROM v_exceptions_by_reason ORDER BY records DESC"),
+        "tiers": _rows(
+            conn, 'SELECT * FROM v_tier_summary ORDER BY records DESC, tier COLLATE "C"'
+        ),
+        "reasons": _rows(
+            conn,
+            'SELECT * FROM v_exceptions_by_reason ORDER BY records DESC, reason_code COLLATE "C"',
+        ),
         "stores": _rows(
-            conn, "SELECT * FROM v_unreconciled_by_store ORDER BY review_value_cents DESC"
+            conn,
+            "SELECT * FROM v_unreconciled_by_store"
+            ' ORDER BY review_value_cents DESC, store_id COLLATE "C"',
         ),
         "age": _rows(
             conn, "SELECT bucket, records, value_cents FROM v_exception_age ORDER BY sort_key"
@@ -43,7 +54,8 @@ def build(conn: psycopg.Connection, eval_json: Path | None = None) -> dict:
             "SELECT side, record_id, tier, match_pass, reason_code, rule_id, store_id, event_date,"
             " amount_cents, partner_id, amount_diff_cents, days_diff, related_ids,"
             " original_ledger_id FROM v_result_records WHERE tier <> 'auto_cleared'"
-            " ORDER BY tier DESC, reason_code, record_id",
+            ' ORDER BY tier COLLATE "C" DESC, reason_code COLLATE "C", side COLLATE "C",'
+            ' record_id COLLATE "C", result_id',
         ),
     }
     if eval_json and eval_json.exists():
