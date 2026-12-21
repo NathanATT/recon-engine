@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recon-engine"
+version = "0.1.0"
+description = "SQL-first reconciliation of a POS sales ledger against a card processor settlement file, on PostgreSQL."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Nathan Andrew Tionardi" }]
+requires-python = ">=3.11"
+dependencies = [
+  "psycopg[binary]>=3.2",
+  "typer>=0.12",
+  "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+recon = "recon.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
