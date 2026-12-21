@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recon-engine scorecard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-0: #f6f6f4;
+    --surface-1: #ffffff;
+    --border: #e3e3e0;
+    --grid: #ececea;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --good: #0a7d24;
+    --critical: #c62828;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-0: #111111;
+      --surface-1: #191919;
+      --border: #2e2e2e;
+      --grid: #262626;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+      --good: #3fbf5a;
+      --critical: #ef6b6b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+           flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+  .meta { color: var(--text-secondary); font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+           margin-bottom: 12px; }
+  .tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+  .tile { padding: 14px 16px; }
+  .tile .label { color: var(--text-secondary); font-size: 12px; }
+  .tile .value { font-size: 26px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .sub { color: var(--text-secondary); font-size: 12px; }
+  .ok { color: var(--good); }
+  .bad { color: var(--critical); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { padding: 16px; }
+  .chart { position: relative; height: 240px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  select, input { font: inherit; color: inherit; background: var(--surface-0);
+                  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th { color: var(--text-secondary); font-weight: 500; font-size: 12px; }
+  td.num, th.num { text-align: right; }
+  code { font-size: 12px; }
+  .table-wrap { overflow-x: auto; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 10px;
+           color: var(--text-secondary); font-size: 12px; }
+  button { font: inherit; color: inherit; background: var(--surface-0); border: 1px solid var(--border);
+           border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  footer { color: var(--text-secondary); font-size: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Reconciliation scorecard</h1>
+      <div class="meta">POS ledger vs processor settlement file. Synthetic data only.</div>
+    </div>
+    <div class="meta" id="runmeta"></div>
+  </header>
+
+  <section class="tiles" id="tiles"></section>
+
+  <section class="grid">
+    <div class="card"><h2>Records by tier</h2><div class="chart"><canvas id="tierChart"></canvas></div></div>
+    <div class="card"><h2>Exceptions by reason code (records)</h2><div class="chart"><canvas id="reasonChart"></canvas></div></div>
+    <div class="card"><h2>Value in review by store</h2><div class="chart"><canvas id="storeChart"></canvas></div></div>
+    <div class="card"><h2>Age of open exceptions (review tier)</h2><div class="chart"><canvas id="ageChart"></canvas></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Exceptions</h2>
+    <div class="filters">
+      <select id="fTier" aria-label="Tier"></select>
+      <select id="fReason" aria-label="Reason code"></select>
+      <select id="fStore" aria-label="Store"></select>
+      <input id="fSearch" type="search" placeholder="Record id" aria-label="Search by record id">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Record</th><th>Side</th><th>Tier</th><th>Reason</th><th>Rule</th><th>Store</th>
+          <th>Date</th><th class="num">Amount</th><th>Partner / candidates</th>
+          <th class="num">Diff</th><th class="num">Days</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="pager"><span id="count"></span>
+      <span><button id="prev">Previous</button> <button id="next">Next</button></span></div>
+  </section>
+  <footer>Generated from <code>scorecard/data.json</code> by <code>recon export</code>.</footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(async function () {
+  const data = window.RECON_DATA || await (await fetch("data.json")).json();
+  const css = getComputedStyle(document.documentElement);
+  const v = (name) => css.getPropertyValue(name).trim();
+  const money = (c) => (c / 100).toLocaleString("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: 0 });
+  const money2 = (c) => c == null ? "" : (c / 100).toLocaleString("en-AU", { style: "currency", currency: "AUD" });
+  const pct = (x) => (x * 100).toFixed(1) + "%";
+  const el = (tag, attrs = {}, text = "") => { const e = document.createElement(tag); Object.assign(e, attrs); e.textContent = text; return e; };
+
+  const run = data.run;
+  const total = run.ledger_rows + run.settlement_rows;
+  document.getElementById("runmeta").textContent =
+    `Run ${run.run_id} · as of ${run.as_of_date} · ${total.toLocaleString()} records`;
+
+  const tier = Object.fromEntries(data.tiers.map((t) => [t.tier, t]));
+  const review = tier.review || { records: 0, ledger_value_cents: 0, settlement_value_cents: 0 };
+  const ev = data.eval;
+  const tiles = [
+    ["Match rate", ev ? pct(ev.match_rate) : "n/a", "records paired with a partner"],
+    ["Auto-cleared", pct((tier.auto_cleared?.records || 0) / total), `${(tier.auto_cleared?.records || 0).toLocaleString()} records`],
+    ["In review", review.records.toLocaleString(), "exceptions needing a person"],
+    ["Unreconciled sales", money(review.ledger_value_cents || 0), "ledger value in review"],
+    ["Wrongly auto-cleared", ev ? String(ev.wrongly_cleared + ev.wrong_pairs_cleared) : "n/a", "planted issues or wrong pairs"],
+  ];
+  const tilesEl = document.getElementById("tiles");
+  tiles.forEach(([label, value, sub], i) => {
+    const t = el("div", { className: "tile" });
+    t.append(el("div", { className: "label" }, label));
+    const val = el("div", { className: "value" }, value);
+    if (i === 4 && ev) val.classList.add(value === "0" ? "ok" : "bad");
+    t.append(val, el("div", { className: "sub" }, sub));
+    tilesEl.append(t);
+  });
+
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = v("--text-secondary");
+  Chart.defaults.borderColor = v("--grid");
+
+  function bar(id, labels, values, fmt, horizontal = false) {
+    new Chart(document.getElementById(id), {
+      type: "bar",
+      data: { labels, datasets: [{ data: values, backgroundColor: v("--series-1"),
+        borderRadius: 4, borderSkipped: "start", maxBarThickness: 28 }] },
+      options: {
+        indexAxis: horizontal ? "y" : "x",
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false },
+          tooltip: { callbacks: { label: (c) => fmt(c.raw) } } },
+        scales: {
+          [horizontal ? "x" : "y"]: { beginAtZero: true, grid: { color: v("--grid") },
+            ticks: { callback: (t) => fmt(t) } },
+          [horizontal ? "y" : "x"]: { grid: { display: false } },
+        },
+      },
+    });
+  }
+  const n = (x) => Number(x).toLocaleString();
+  bar("tierChart", data.tiers.map((t) => t.tier), data.tiers.map((t) => t.records), n);
+  bar("reasonChart", data.reasons.map((r) => r.reason_code), data.reasons.map((r) => r.records), n, true);
+  bar("storeChart", data.stores.map((s) => s.store_id), data.stores.map((s) => s.review_value_cents), money);
+  bar("ageChart", data.age.map((a) => a.bucket), data.age.map((a) => a.records), n);
+
+  // Drill-down table
+  const rows = data.exceptions;
+  const fill = (id, label, values) => {
+    const s = document.getElementById(id);
+    s.append(el("option", { value: "" }, label));
+    [...new Set(values)].sort().forEach((x) => s.append(el("option", { value: x }, x)));
+  };
+  fill("fTier", "All tiers", rows.map((r) => r.tier));
+  fill("fReason", "All reasons", rows.map((r) => r.reason_code));
+  fill("fStore", "All stores", rows.map((r) => r.store_id || "processor only"));
+  document.getElementById("fTier").value = "review";
+
+  const PAGE = 25;
+  let page = 0;
+  function filtered() {
+    const t = fTier.value, r = fReason.value, s = fStore.value, q = fSearch.value.trim().toUpperCase();
+    return rows.filter((x) => (!t || x.tier === t) && (!r || x.reason_code === r)
+      && (!s || (x.store_id || "processor only") === s)
+      && (!q || (x.record_id || "").toUpperCase().includes(q)));
+  }
+  function render() {
+    const list = filtered();
+    page = Math.min(page, Math.max(0, Math.ceil(list.length / PAGE) - 1));
+    const body = document.getElementById("rows");
+    body.replaceChildren();
+    list.slice(page * PAGE, page * PAGE + PAGE).forEach((x) => {
+      const tr = document.createElement("tr");
+      const partner = x.partner_id || (x.related_ids || []).join(", ") || (x.original_ledger_id ? "orig " + x.original_ledger_id : "");
+      [x.record_id || "(no id)", x.side, x.tier, x.reason_code, x.rule_id, x.store_id || "", x.event_date || "",
+       money2(x.amount_cents), partner, x.amount_diff_cents ? money2(x.amount_diff_cents) : "",
+       x.days_diff ?? ""].forEach((val, i) => {
+        const td = el("td", {}, String(val));
+        if ([7, 9, 10].includes(i)) td.className = "num";
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    document.getElementById("count").textContent =
+      `${list.length.toLocaleString()} records · page ${list.length ? page + 1 : 0} of ${Math.ceil(list.length / PAGE)}`;
+    prev.disabled = page === 0;
+    next.disabled = (page + 1) * PAGE >= list.length;
+  }
+  ["fTier", "fReason", "fStore", "fSearch"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", () => { page = 0; render(); }));
+  prev.onclick = () => { page--; render(); };
+  next.onclick = () => { page++; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

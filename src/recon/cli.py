@@ -6,7 +6,7 @@ from pathlib import Path
 
 import typer
 
-from recon import db, pipeline
+from recon import db, export, pipeline
 from recon import evaluate as ev
 from recon import generate as gen
 
@@ -61,6 +61,10 @@ def eval_(
     readme: Path = typer.Option(Path("README.md"), help="README to update between eval markers."),
     update_readme: bool = typer.Option(True, help="Write the summary into the README."),
     strict: bool = typer.Option(False, help="Exit 1 if any goal (G1-G4) is missed."),
+    strict_safety: bool = typer.Option(
+        False,
+        help="Exit 1 only if something was wrongly auto-cleared or left unexplained (G3, G4).",
+    ),
 ) -> None:
     """Score the latest run against the ground truth."""
     with db.connect() as conn:
@@ -77,6 +81,24 @@ def eval_(
     if strict and not r.all_goals_met:
         typer.echo("one or more goals missed", err=True)
         raise typer.Exit(1)
+    if strict_safety and not all(met for goal, *_, met in r.goals() if goal[:2] in ("G3", "G4")):
+        typer.echo("something was wrongly auto-cleared or left unexplained", err=True)
+        raise typer.Exit(1)
+
+
+@app.command("export")
+def export_(
+    out: Path = typer.Option(
+        Path("scorecard/data.json"), help="JSON file (a .js copy is written too)."
+    ),
+    eval_json: Path = typer.Option(Path("eval/results.json"), help="Eval results to include."),
+) -> None:
+    """Export the scorecard views of the latest run for scorecard/index.html."""
+    with db.connect() as conn:
+        db.apply_schema(conn)
+        data = export.build(conn, eval_json)
+    export.write(data, out)
+    typer.echo(f"wrote {out} ({len(data['exceptions'])} exceptions)")
 
 
 if __name__ == "__main__":
