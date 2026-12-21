@@ -85,7 +85,7 @@
 
   <section class="grid">
     <div class="card"><h2>Records by tier</h2><div class="chart"><canvas id="tierChart"></canvas></div></div>
-    <div class="card"><h2>Exceptions by reason code (records)</h2><div class="chart"><canvas id="reasonChart"></canvas></div></div>
+    <div class="card"><h2>Exceptions by reason code (records, tolerance matches not shown)</h2><div class="chart"><canvas id="reasonChart"></canvas></div></div>
     <div class="card"><h2>Value in review by store</h2><div class="chart"><canvas id="storeChart"></canvas></div></div>
     <div class="card"><h2>Age of open exceptions (review tier)</h2><div class="chart"><canvas id="ageChart"></canvas></div></div>
   </section>
@@ -174,7 +174,10 @@
   }
   const n = (x) => Number(x).toLocaleString();
   bar("tierChart", data.tiers.map((t) => t.tier), data.tiers.map((t) => t.records), n);
-  bar("reasonChart", data.reasons.map((r) => r.reason_code), data.reasons.map((r) => r.records), n, true);
+  // Unique tolerance matches are flagged for a glance but are not problems, and
+  // they outnumber every real exception, so the chart leaves them out.
+  const reasons = data.reasons.filter((r) => r.reason_code !== "MATCHED_BY_TOLERANCE");
+  bar("reasonChart", reasons.map((r) => r.reason_code), reasons.map((r) => r.records), n, true);
   bar("storeChart", data.stores.map((s) => s.store_id), data.stores.map((s) => s.review_value_cents), money);
   bar("ageChart", data.age.map((a) => a.bucket), data.age.map((a) => a.records), n);
 
